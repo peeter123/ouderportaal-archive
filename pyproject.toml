@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ouderportaal-archive"
+version = "0.1.0"
+description = "Archives photos and day reports from Konnect parent portals"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = ["pillow==13.0.0"]
+
+[project.urls]
+Repository = "https://github.com/peeter123/ouderportaal-archive"
+
+[project.scripts]
+ouderportaal-archive = "ouderportaal_archive.cli:main"
+
+# Besides these folders, the sdist always has pyproject.toml, README.md, LICENSE and .gitignore.
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests", "docs"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.uv]
+exclude-newer = "3 days"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

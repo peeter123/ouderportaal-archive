@@ -1,0 +1,82 @@
+# constitution: 2026-11-26
+schema: spec-driven
+skillsScope: project
+
+context: |
+  A command-line tool that keeps a local archive of the photos, videos and day reports a parent can see in a Konnect
+  parent portal, and makes a PDF book per child per year. It is for parents in the Netherlands. It is developed
+  against one family's archive, but meant to be published for others to install.
+
+  This folder is its own git repo; its files never reference paths outside it. Nothing installation-specific (names of
+  children, parents or staff, report texts, photos, the archive location, which providers the family uses, tokens) may
+  ship in code, tests, examples or docs; installation notes belong in the git-ignored private/ folder only
+  (private/installation.md).
+
+  Safety: never do these without explicit user authorization: fetch from or log in to a real portal, write to or
+  delete from a real archive, commit, push, tag or release. The standing exceptions are the planning-artifact commit
+  and the per-group commit below; they never extend to pushing. The portal is read-only: no call sends, changes or
+  deletes anything, except the token refresh. Existing archives and configuration files must keep working throughout
+  every change, and the archive never loses data.
+
+  Never read or print *.token files or a refresh or access token; the tool reads them itself. A token goes only to the
+  portal it belongs to, never to the media host. Tests use synthetic data only and make no network calls.
+
+  Sources of truth, and how artifacts cite them:
+  - portal-observed: docs/portal-api.md, which records observed portal behaviour with its date. Konnect has no public
+    API documentation.
+  - chromium-docs: the Chromium and Chrome DevTools Protocol documentation, for printing and browser control.
+  - python-docs, pillow-docs, uv-docs: the documentation at the version pinned in pyproject.toml.
+  - derived: a value this project computes; every derived value names its inputs and is a pure, unit-tested function.
+  Verify every external API against its source, not memory.
+
+  Tooling: everything runs through uv with the versions in uv.lock. Prefer the standard library; a new runtime
+  dependency needs a good reason. This does not rule out pinned test or lint dependencies. Validation: uv run pytest,
+  uv run ruff check ., uv run ruff format --check .; check exit codes. Generated files are never edited by hand:
+  .agents/ and the openspec folders in .claude/skills/ are written only by openspec update.
+
+  Plain text only in names, labels and UI strings: no emoji.
+
+  Documentation: README.md is the entry point and describes the current state; docs/ holds the portal API and
+  development notes. Every behaviour change updates the docs in the same task group; superseded text is removed; no
+  line-number citations.
+
+  Before a task group starts, uncommitted changes in openspec/changes/<change-id>/ get a commit of their own,
+  staged by explicit path: subject "Add planning artifacts for <change-id>" the first time, "Update planning
+  artifacts for <change-id>" after that, and a body that says what changed. This covers the start of apply and
+  changes made between groups; artifact edits made during a group go into that group's commit and are named in its
+  body.
+
+  Every task group gets its own commit, after its validation passes and its review is clean: its implementation
+  files and its tasks.md check-offs, staged by explicit path (never git add -A or git add .), leaving unrelated
+  working-tree changes unstaged and private/ ignored. Never batch groups, split a group across commits, amend an
+  earlier group's commit, or push. The message has an imperative subject line and a body that starts
+  "Group <n> of <change-id>:" and summarizes what the group delivered.
+
+rules:
+  proposal:
+    - State explicitly what is out of scope and which follow-up change covers it.
+    - Mark each external fact with its source tag (portal-observed, chromium-docs, python-docs, pillow-docs, uv-docs, derived).
+    - State whether the change touches a real portal, existing archives or existing configuration files, and how.
+    - For new capability, name the existing tools, libraries or components that were checked, and why each is
+      used or not. Build new only when none fits.
+  design:
+    - Cite the source (file and function, or document) behind every decision that depends on an external API.
+    - Name the inputs of every derived value and where its pure function lives.
+  specs:
+    - Write scenarios that a unit test can check offline, or that name the live check explicitly; no scenario
+      depends on installation-specific identifiers.
+  tasks:
+    - "Organize tasks into numbered groups (## 1., ## 2., ...) that can each be implemented and reviewed in a fresh session, relying only on the change artifacts and the repository."
+    - Size each task group as one coherent commit that leaves the repository consistent (the validation commands pass); do not add commit tasks, since the apply workflow commits each group.
+    - Update README.md and docs/ in the group that changes behaviour; never collect docs into a final group.
+    - Mark live steps with their required authorization, and put them in a final group.
+
+operations:
+  apply:
+    guidance:
+      - Read AGENTS.md before editing.
+      - Check git status first and preserve unrelated working-tree changes.
+      - Work one task group at a time, starting at the first group in tasks.md with unchecked tasks. tasks.md is the only progress state carried between sessions.
+      - Before each group, commit uncommitted changes to the change's planning artifacts first, as described in context.
+      - Check off completed tasks in tasks.md only after the validation commands pass.
+      - Commit each group as described in context; never push.
