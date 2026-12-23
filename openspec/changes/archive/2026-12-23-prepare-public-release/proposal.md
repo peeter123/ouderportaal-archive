@@ -1,6 +1,6 @@
 # Proposal
 
-Status: implemented, 2026-12-23. Publishing is open.
+Status: implemented and published, 2026-12-23.
 
 ## Why
 

@@ -1,6 +1,6 @@
 # Design
 
-Status: implemented and checked on a real portal, 2026-12-23. Publishing is open.
+Status: implemented, checked on a real portal and published, 2026-12-23.
 
 ## Context
 

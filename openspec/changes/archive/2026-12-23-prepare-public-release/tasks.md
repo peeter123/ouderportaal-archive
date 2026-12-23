@@ -84,7 +84,7 @@ Every task in this group needs the maintainer's explicit authorization at that m
   the profile is deleted.
 - [x] 6.4 Run `fetch`, `verify` and `book` on the real archive. Verify `0 problems` and that the maintainer approves a
   book.
-- [ ] 6.5 Install from the public repository with `uv tool install` in a clean folder after the maintainer has published
+- [x] 6.5 Install from the public repository with `uv tool install` in a clean folder after the maintainer has published
   it. Verify that `ouderportaal-archive --help` runs.
 
 ## 7. Findings of the live checks
